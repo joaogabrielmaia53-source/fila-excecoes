@@ -1,0 +1,7 @@
+# Substitui o .gitignore na Vercel CLI. NÃO listar data/ aqui.
+.env*
+CLAUDE.md
+derivados/
+node_modules/
+.next/
+tests/

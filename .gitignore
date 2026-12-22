@@ -1,0 +1,14 @@
+# dados, derivados e instruções locais: o repositório é público
+data/
+derivados/
+.env*
+CLAUDE.md
+
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+.vercel
+.env*

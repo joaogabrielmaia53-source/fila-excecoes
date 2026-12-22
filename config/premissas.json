@@ -1,0 +1,26 @@
+{
+  "aviso": "Premissas que não vêm dos parâmetros do negócio. São estimativas a validar.",
+  "atrasoValeParaPedidoEntregue": true,
+  "ticketRecompraFixo": null,
+  "outras": [
+    "Sem valor fixo, o ticket da recompra é a receita acumulada dividida pelo número de pedidos do cliente.",
+    "Resolver o caso sempre evita a perda estimada.",
+    "Oferecer substituto custa o mesmo que um reenvio (CMV do pedido + frete) mais um contato.",
+    "Acionar a transportadora, confirmar endereço e cobrar pagamento custam só um contato.",
+    "Pedido atrasado usa a maior probabilidade entre a tabela de atraso e a do tipo. Pagamento pendente não usa a tabela de atraso.",
+    "Para pedido não entregue há mais de 10 dias úteis, o agente é orientado a avaliar um reenvio."
+  ],
+  "porTipo": {
+    "atraso_entrega": { "probabilidade": 0.0, "acao": "acionar_transportadora" },
+    "extravio": { "probabilidade": 0.8, "acao": "reenviar" },
+    "rastreio_parado": { "probabilidade": 0.1, "acao": "acionar_transportadora" },
+    "devolvido_transportadora": { "probabilidade": 0.3, "acao": "reenviar" },
+    "avaria_transporte": { "probabilidade": 0.6, "acao": "reenviar" },
+    "vazamento_produto": { "probabilidade": 0.6, "acao": "reenviar" },
+    "item_faltante": { "probabilidade": 0.6, "acao": "reenviar" },
+    "falha_personalizacao": { "probabilidade": 0.6, "acao": "reenviar" },
+    "pagamento_pendente": { "probabilidade": 0.1, "acao": "cobrar_pagamento", "usaAtraso": false },
+    "ruptura_pos_venda": { "probabilidade": 0.4, "acao": "oferecer_substituto" },
+    "endereco_divergente": { "probabilidade": 0.1, "acao": "confirmar_endereco" }
+  }
+}

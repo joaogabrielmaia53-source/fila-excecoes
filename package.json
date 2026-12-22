@@ -1,0 +1,29 @@
+{
+  "name": "fila-excecoes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "resumo": "tsx scripts/resumo.ts",
+    "fila": "tsx scripts/fila.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "agente": "tsx scripts/testar-agente.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
