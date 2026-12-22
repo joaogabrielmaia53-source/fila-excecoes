@@ -1,13 +1,21 @@
 # Fila de exceções de pedidos
 
-## Rodar
+Solução para o problema de Operações: decidir quais pedidos com exceção tratar primeiro, investigar cada caso e apontar causas de processo.
 
-`npm install`, `npm run dev`. O agente precisa de `GROQ_API_KEY` no servidor (`.env.local`, fora do git). `GROQ_MODEL` troca o modelo.
+## Como funciona
+- **Hoje:** os casos do dia, ordenados por valor evitável estimado (probabilidade de perda × (valor do pedido + perda de recompra) − custo de resolver).
+- **Caso:** o agente consulta pedido, cliente, prazo e padrões, e sugere diagnóstico e ação. Uma pessoa aprova; o envio é simulado.
+- **Causas:** concentrações encontradas, com dono e correção propostos.
+
+Números, custos e mensagem ao cliente são escritos em código, não pelo modelo.
 
 ## Limites
+- As premissas em `config/premissas.json` são estimativas, e a composição da fila muda com elas.
+- O plano gratuito da Groq limita novas investigações. Alguns casos já têm análise salva, como o primeiro da fila.
+- Os dados não fazem parte deste repositório.
 
-- A composição da fila depende das premissas em `config/premissas.json`. Elas são estimativas e precisam ser validadas com histórico.
-- Os valores em R$ de prioridade e proteção são estimados.
-- A ação, o diagnóstico e o motivo vêm de um modelo (padrão `openai/gpt-oss-20b`) e podem errar. Frases que citem prazo ou política são removidas. Fatos, custos, chamado, próximo passo e mensagem ao cliente são escritos em código. Uma pessoa revisa antes de aprovar, e o envio é simulado.
-- O limite de investigações é em memória, por instância do servidor.
-- O plano da Groq usado limita chamadas por dia; cada investigação usa cerca de cinco.
+## Próximos passos
+Validar as premissas com histórico real, registrar o resultado de cada tratativa e integrar o envio das mensagens.
+
+## Rodar
+`npm install` e `npm run dev`. O agente precisa de `GROQ_API_KEY` em `.env.local`.
